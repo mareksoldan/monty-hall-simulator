@@ -1,0 +1,4 @@
+*.csv
+# interní plán nasazení (adresy a servery domácí sítě), nezveřejňovat
+PLAN.md
+.DS_Store

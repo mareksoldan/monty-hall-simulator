@@ -1,0 +1,25 @@
+# Monty Hall, statický web: http://localhost:5200/
+services:
+  web:
+    image: nginx:alpine
+    container_name: montyhall_web
+    restart: unless-stopped
+    ports:
+      - "5200:80"
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /run
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - NET_BIND_SERVICE
