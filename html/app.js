@@ -1,14 +1,171 @@
 'use strict';
 
+/* ---------- Překlady ---------- */
+const pluralCs = (n, one, few, many) => (n === 1 ? one : n >= 2 && n <= 4 ? few : many);
+const pluralEn = (n, one, other) => (n === 1 ? one : other);
+
+const I18N = {
+  cs: {
+    'meta.title': 'Monty Hall problém',
+    'meta.desc': 'Vyzkoušej si Monty Hall problém ručně a nech prohlížeč odehrát tisíce her.',
+    'nav.aria': 'Sekce stránky', 'lang.aria': 'Jazyk',
+    'nav.explain': 'Jak to funguje', 'nav.game': 'Zahraj si', 'nav.sim': 'Simulace', 'nav.hist': 'Historie',
+    'hero.eyebrow': 'Hádanka z televizní soutěže',
+    'hero.h1': 'Zůstat, nebo změnit?',
+    'hero.lead': 'Troje dveře, za jedněmi auto, za dvěma koza. Vybereš si, moderátor otevře jiné dveře s kozou a nabídne ti změnu. Většina lidí tipuje 50 na 50. Ve skutečnosti změna vyhrává ve <strong>2 ze 3</strong> případů.',
+    'hero.play': 'Zahrát si', 'hero.sim': 'Pustit simulaci',
+    'ex.h': 'Jak to funguje', 'ex.sub': 'Pravidla ve třech krocích.',
+    'ex.s1h': 'Vybereš si dveře', 'ex.s1p': 'Za jedněmi je auto, za dvěma koza. Nevíš, kde co je.',
+    'ex.s2h': 'Moderátor otevře kozu', 'ex.s2p': 'Ví, kde je auto, a vždycky otevře jiné dveře, za kterými je koza.',
+    'ex.s3h': 'Zůstaneš, nebo změníš?', 'ex.s3p': 'Zbývají dvoje zavřené dveře. Vypadá to na 50 na 50, ale není.',
+    'ex.pct33': '≈ 33 %', 'ex.pct67': '≈ 67 %',
+    'ex.why': 'Proč to tak je?',
+    'ex.why1': 'Řekněme, že sis vybral dveře 1. Auto může být za kterýmikoli dveřmi se stejnou pravděpodobností:',
+    'ex.why2': 'Zůstat vyhraje jen tehdy, když jsi auto trefil hned napoprvé, a to je 1 ze 3. Ve zbylých 2 ze 3 případů moderátor musí nechat zavřené právě dveře s autem, takže změna vyhraje.',
+    'ex.h100': 'Se 100 dveřmi je to vidět ještě líp',
+    'ex.p100': 'Vybereš jedny (modrý rámeček), moderátor otevře 98 dveří s kozou a nechá zavřené jen jedny další. Opravdu věříš, že jsi auto trefil napoprvé? Zůstat vyhraje v 1 %, změnit v 99 %. Počet dveří si můžeš nastavit v simulaci.',
+    'w.stay': 'Zůstat', 'w.switch': 'Změnit', 'w.car': 'auto', 'w.goat': 'koza',
+    'game.sub': 'Klikni na dveře. Hraj víckrát a sleduj počítadlo.',
+    'game.next': 'Další hra', 'game.ifStay': 'Když zůstaneš', 'game.ifSwitch': 'Když změníš',
+    'game.th33': 'teorie 33,3 %', 'game.th67': 'teorie 66,7 %', 'game.reset': 'Vynulovat počítadlo',
+    'sim.sub': 'Dva počítačoví hráči: jeden vždy zůstane, druhý vždy změní. Každá hra se losuje znovu.',
+    'sim.n': 'Počet her', 'sim.custom': 'vlastní…', 'sim.nCustom': 'Vlastní počet her', 'sim.doors': 'Počet dveří',
+    'sim.dur': 'Jak dlouho má simulace trvat', 'sim.fastest': 'co nejrychleji', 'sim.durCustom': 'Vlastní délka (sekundy)',
+    'sim.progress': 'Průběh', 'sim.stayer': 'Zůstává', 'sim.switcher': 'Mění', 'sim.lastHere': 'Poslední hra se ukáže tady.',
+    'sim.lgOpened': 'otevřel moderátor', 'sim.lgPick': 'první volba', 'sim.lgFinal': 'konečná volba',
+    'sim.barHint': 'Svislá čárka je teoretická hodnota.',
+    'sim.chartAria': 'Vývoj úspěšnosti během posledního běhu',
+    'sim.chartCap': 'Úspěšnost během posledního běhu. Čím víc her, tím blíž teorii (čárkovaně).',
+    'hist.h': 'Historie běhů', 'hist.sub': 'Každé spuštění simulace přidá řádek. Kliknutím na řádek uvidíš všechny hry toho běhu.',
+    'hist.time': 'Čas', 'hist.doors': 'Dveří', 'hist.games': 'Her', 'hist.dur': 'Trvání',
+    'hist.winsStay': 'Výhry zůstat', 'hist.winsSwitch': 'Výhry změnit', 'hist.theory': 'Teorie změnit', 'hist.dev': 'Odchylka',
+    'hist.csv': 'Export CSV', 'hist.clear': 'Smazat historii',
+    'footer': 'Víc na <a href="https://cs.wikipedia.org/wiki/Monty_Hall%C5%AFv_probl%C3%A9m" rel="noopener">Wikipedii</a>. Všechno se počítá jen ve tvém prohlížeči, nic se nikam neposílá.',
+    // dynamické texty
+    'tag.yours': 'tvoje volba', 'tag.host': 'moderátor', 'tag.stay?': 'zůstat?', 'tag.switch?': 'změnit?',
+    'tag.final': 'konečná volba', 'tag.orig': 'původní volba', 'note.opened': 'otevřel',
+    'case.car': (n) => `Auto za ${n}`, 'case.both': 'moderátor má dvě kozy, otevře 2 nebo 3', 'case.must': (n) => `moderátor musí otevřít ${n}`,
+    'door': (n) => `Dveře ${n}`, 'doorIs': (n, car) => `Dveře ${n}: ${car ? 'auto' : 'koza'}`,
+    'doorStay': (n) => `Zůstat u dveří ${n}`, 'doorSwitch': (n) => `Změnit na dveře ${n}`,
+    'btnStay': (n) => `Zůstat u ${n}`, 'btnSwitch': (n) => `Změnit na ${n}`,
+    'st.pick': 'Vyber si jedny dveře.', 'st.opening': 'Moderátor otevírá dveře…', 'st.revealing': 'Otevírám…',
+    'st.decide': (o, p, x) => `Za dveřmi ${o} je koza. Zůstaneš u dveří ${p}, nebo změníš na ${x}? Klikni na dveře, nebo na tlačítko.`,
+    'st.result': (sw, f, won, car) => (sw ? `Změnil jsi na dveře ${f}. ` : `Zůstal jsi u dveří ${f}. `) +
+      (won ? 'Vyhráváš auto!' : `Koza. Auto bylo za dveřmi ${car}.`),
+    'wins': (w, n) => `${w} / ${n} výher`,
+    'games': (n, s) => `${s} ${pluralCs(n, 'hra', 'hry', 'her')}`,
+    'chart.empty': 'Spusť simulaci', 'chart.stay': 'zůstat', 'chart.switch': 'změnit', 'chart.theory': 'teorie',
+    'rate.fast': 'Bez brzdy: prohlížeč hraje, co nejrychleji umí (řádově miliony her za sekundu).',
+    'rate': (s, n, iv) => `≈ ${s} ${pluralCs(n, 'hra', 'hry', 'her')} za sekundu, tedy jedna hra každých ${iv}.`,
+    'rate.frame': (s) => ` Obrazovka se překresluje asi 60× za sekundu, takže na jeden snímek připadne kolem ${s} her.`,
+    'run': 'Spustit', 'runAgain': 'Spustit znovu', 'stop': 'Zastavit',
+    'hist.empty': 'Zatím žádný běh. Spusť simulaci.',
+    'hist.aborted': (a, b) => `Zastaveno po ${a} z ${b} her`,
+    'hist.runs': (n) => `${n} ${pluralCs(n, 'běh', 'běhy', 'běhů')}`,
+    'hist.detailAria': (id) => `Detail běhu ${id}`,
+    'd.games': 'Her', 'd.doors': 'Dveří', 'd.dur': 'Trvání', 'd.speed': 'Rychlost',
+    'd.of': (a) => ` z ${a} (zastaveno)`, 'd.set': (s) => ` (nastaveno ${s})`, 'd.fastest': ' (co nejrychleji)', 'd.perSec': 'her/s',
+    'd.chartHint': 'Kliknutím do grafu skočíš na hry v tom místě. Podbarvená je zobrazená stránka.',
+    'd.loading': 'Přepočítávám hry…',
+    'd.mismatch': 'Přehrání nesedí s uloženým výsledkem (běh z jiné verze?).',
+    'd.old': 'Tenhle běh je ze starší verze stránky a jednotlivé hry se u něj neuložily. U nových běhů detail funguje.',
+    'd.first': 'První stránka', 'd.prev': 'Předchozí stránka', 'd.next': 'Další stránka', 'd.last': 'Poslední stránka',
+    'd.jump': 'Hra č.', 'd.colGame': 'Hra', 'd.colStayer': 'Zůstává', 'd.colSwitcher': 'Mění',
+    'd.cumStay': 'Průběžně zůstat', 'd.cumSwitch': 'Průběžně změnit',
+    'd.cell': (car, pick) => `auto ${car}, volba ${pick}`,
+    'd.range': (a, b, n) => `hry ${a}–${b} z ${n}`,
+    'd.chartAria': (id) => `Vývoj úspěšnosti v běhu ${id}`,
+    'clearConfirm': 'Smazat celou historii běhů?',
+  },
+  en: {
+    'meta.title': 'Monty Hall problem',
+    'meta.desc': 'Try the Monty Hall problem by hand and let your browser play thousands of games.',
+    'nav.aria': 'Page sections', 'lang.aria': 'Language',
+    'nav.explain': 'How it works', 'nav.game': 'Play', 'nav.sim': 'Simulation', 'nav.hist': 'History',
+    'hero.eyebrow': 'A puzzle from a TV game show',
+    'hero.h1': 'Stay or switch?',
+    'hero.lead': 'Three doors: behind one is a car, behind the other two a goat. You pick one, the host opens a different door with a goat and offers you a switch. Most people guess 50/50. In fact, switching wins <strong>2 out of 3</strong> times.',
+    'hero.play': 'Play', 'hero.sim': 'Run a simulation',
+    'ex.h': 'How it works', 'ex.sub': 'The rules in three steps.',
+    'ex.s1h': 'You pick a door', 'ex.s1p': 'One door hides a car, the other two hide goats. You don’t know which is which.',
+    'ex.s2h': 'The host opens a goat', 'ex.s2p': 'The host knows where the car is and always opens another door with a goat behind it.',
+    'ex.s3h': 'Stay or switch?', 'ex.s3p': 'Two closed doors remain. It looks like 50/50, but it isn’t.',
+    'ex.pct33': '≈ 33%', 'ex.pct67': '≈ 67%',
+    'ex.why': 'Why is that?',
+    'ex.why1': 'Say you picked door 1. The car is equally likely to be behind any of the doors:',
+    'ex.why2': 'Staying wins only if you found the car on your first try, which happens 1 time in 3. In the other 2 out of 3 cases the host has to leave exactly the car door closed, so switching wins.',
+    'ex.h100': 'With 100 doors it is even clearer',
+    'ex.p100': 'You pick one (blue frame), the host opens 98 doors with goats and leaves just one other door closed. Do you really believe you found the car on the first try? Staying wins 1% of the time, switching 99%. You can set the number of doors in the simulation.',
+    'w.stay': 'Stay', 'w.switch': 'Switch', 'w.car': 'car', 'w.goat': 'goat',
+    'game.sub': 'Click a door. Play a few times and watch the score.',
+    'game.next': 'Next game', 'game.ifStay': 'If you stay', 'game.ifSwitch': 'If you switch',
+    'game.th33': 'theory 33.3%', 'game.th67': 'theory 66.7%', 'game.reset': 'Reset score',
+    'sim.sub': 'Two computer players: one always stays, the other always switches. Every game is drawn anew.',
+    'sim.n': 'Number of games', 'sim.custom': 'custom…', 'sim.nCustom': 'Custom number of games', 'sim.doors': 'Number of doors',
+    'sim.dur': 'How long the simulation should take', 'sim.fastest': 'as fast as possible', 'sim.durCustom': 'Custom duration (seconds)',
+    'sim.progress': 'Progress', 'sim.stayer': 'Always stays', 'sim.switcher': 'Always switches', 'sim.lastHere': 'The latest game will show up here.',
+    'sim.lgOpened': 'opened by host', 'sim.lgPick': 'first pick', 'sim.lgFinal': 'final pick',
+    'sim.barHint': 'The vertical mark is the theoretical value.',
+    'sim.chartAria': 'Win rate during the latest run',
+    'sim.chartCap': 'Win rate during the latest run. The more games, the closer to theory (dashed).',
+    'hist.h': 'Run history', 'hist.sub': 'Every simulation run adds a row. Click a row to see all games of that run.',
+    'hist.time': 'Time', 'hist.doors': 'Doors', 'hist.games': 'Games', 'hist.dur': 'Duration',
+    'hist.winsStay': 'Stay wins', 'hist.winsSwitch': 'Switch wins', 'hist.theory': 'Switch theory', 'hist.dev': 'Deviation',
+    'hist.csv': 'Export CSV', 'hist.clear': 'Clear history',
+    'footer': 'More on <a href="https://en.wikipedia.org/wiki/Monty_Hall_problem" rel="noopener">Wikipedia</a>. Everything is computed in your browser only, nothing is sent anywhere.',
+    'tag.yours': 'your pick', 'tag.host': 'host', 'tag.stay?': 'stay?', 'tag.switch?': 'switch?',
+    'tag.final': 'final pick', 'tag.orig': 'original pick', 'note.opened': 'opened',
+    'case.car': (n) => `Car behind ${n}`, 'case.both': 'host has two goats, opens 2 or 3', 'case.must': (n) => `host must open ${n}`,
+    'door': (n) => `Door ${n}`, 'doorIs': (n, car) => `Door ${n}: ${car ? 'car' : 'goat'}`,
+    'doorStay': (n) => `Stay with door ${n}`, 'doorSwitch': (n) => `Switch to door ${n}`,
+    'btnStay': (n) => `Stay with ${n}`, 'btnSwitch': (n) => `Switch to ${n}`,
+    'st.pick': 'Pick a door.', 'st.opening': 'The host is opening a door…', 'st.revealing': 'Opening…',
+    'st.decide': (o, p, x) => `Door ${o} hides a goat. Will you stay with door ${p} or switch to ${x}? Click a door or a button.`,
+    'st.result': (sw, f, won, car) => (sw ? `You switched to door ${f}. ` : `You stayed with door ${f}. `) +
+      (won ? 'You win the car!' : `A goat. The car was behind door ${car}.`),
+    'wins': (w, n) => `${w} / ${n} wins`,
+    'games': (n, s) => `${s} ${pluralEn(n, 'game', 'games')}`,
+    'chart.empty': 'Run a simulation', 'chart.stay': 'stay', 'chart.switch': 'switch', 'chart.theory': 'theory',
+    'rate.fast': 'No brakes: the browser plays as fast as it can (millions of games per second).',
+    'rate': (s, n, iv) => `≈ ${s} ${pluralEn(n, 'game', 'games')} per second, i.e. one game every ${iv}.`,
+    'rate.frame': (s) => ` The screen redraws about 60 times per second, so roughly ${s} games fall on each frame.`,
+    'run': 'Run', 'runAgain': 'Run again', 'stop': 'Stop',
+    'hist.empty': 'No runs yet. Start a simulation.',
+    'hist.aborted': (a, b) => `Stopped after ${a} of ${b} games`,
+    'hist.runs': (n) => `${n} ${pluralEn(n, 'run', 'runs')}`,
+    'hist.detailAria': (id) => `Details of run ${id}`,
+    'd.games': 'Games', 'd.doors': 'Doors', 'd.dur': 'Duration', 'd.speed': 'Speed',
+    'd.of': (a) => ` of ${a} (stopped)`, 'd.set': (s) => ` (set to ${s})`, 'd.fastest': ' (as fast as possible)', 'd.perSec': 'games/s',
+    'd.chartHint': 'Click the chart to jump to the games at that point. The shaded area is the page shown.',
+    'd.loading': 'Replaying games…',
+    'd.mismatch': 'The replay does not match the saved result (a run from another version?).',
+    'd.old': 'This run comes from an older version of the page and its individual games were not saved. Details work for new runs.',
+    'd.first': 'First page', 'd.prev': 'Previous page', 'd.next': 'Next page', 'd.last': 'Last page',
+    'd.jump': 'Game #', 'd.colGame': 'Game', 'd.colStayer': 'Stayer', 'd.colSwitcher': 'Switcher',
+    'd.cumStay': 'Running stay', 'd.cumSwitch': 'Running switch',
+    'd.cell': (car, pick) => `car ${car}, pick ${pick}`,
+    'd.range': (a, b, n) => `games ${a}–${b} of ${n}`,
+    'd.chartAria': (id) => `Win rate during run ${id}`,
+    'clearConfirm': 'Clear the whole run history?',
+  },
+};
+
+let LANG = 'cs';
+let LOC = 'cs-CZ';
+function t(key, ...args) {
+  const v = I18N[LANG][key] ?? I18N.cs[key];
+  return typeof v === 'function' ? v(...args) : v;
+}
+
 /* ---------- Pomocné ---------- */
 const $ = (id) => document.getElementById(id);
-const fmtInt = (n) => n.toLocaleString('cs-CZ');
-const fmtPct = (x) => (x * 100).toLocaleString('cs-CZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' %';
-const fmtPp = (x) => (x >= 0 ? '+' : '−') + Math.abs(x * 100).toLocaleString('cs-CZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' p. b.';
-const fmt1 = (x) => x.toLocaleString('cs-CZ', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const fmtSig = (x) => x.toLocaleString('cs-CZ', { maximumSignificantDigits: 3 });
-const plural = (n, one, few, many) => (n === 1 ? one : n >= 2 && n <= 4 ? few : many);
-const gamesWord = (n) => fmtInt(n) + ' ' + plural(n, 'hra', 'hry', 'her');
+const pctSuffix = () => (LANG === 'cs' ? ' %' : '%');
+const fmtInt = (n) => n.toLocaleString(LOC);
+const fmtPct = (x) => (x * 100).toLocaleString(LOC, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + pctSuffix();
+const fmtPp = (x) => (x >= 0 ? '+' : '−') + Math.abs(x * 100).toLocaleString(LOC, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + (LANG === 'cs' ? ' p. b.' : ' pp');
+const fmt1 = (x) => x.toLocaleString(LOC, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const fmtSig = (x) => x.toLocaleString(LOC, { maximumSignificantDigits: 3 });
+const gamesWord = (n) => t('games', n, fmtInt(n));
 function fmtSeconds(s) {
   if (s < 60) return fmt1(s) + ' s';
   const m = Math.floor(s / 60);
@@ -116,13 +273,14 @@ function leafSvg(num) {
 const prizeSvg = (p) => (p === 'car' ? CAR_SVG : GOAT_SVG);
 
 // Neinteraktivní dveře do ilustrací. prize = 'car' | 'goat' otevře dveře.
-function staticDoor(num, { prize = null, sel = false, mark = '', tag = '', cls = '' } = {}) {
+function staticDoor(num, { prize = null, sel = false, mark = '', tag = '', cls = '', note = '' } = {}) {
   const c = ['door', 'mini'];
   if (prize) c.push('open', prize);
   if (sel) c.push('selected');
   if (cls) c.push(cls);
   return `<div class="slot"><div class="${c.join(' ')}"><span class="behind">${prize ? prizeSvg(prize) : ''}</span>` +
-    `<span class="leaf">${leafSvg(num)}</span>${mark ? `<span class="mark">${mark}</span>` : ''}</div>` +
+    `<span class="leaf">${leafSvg(num)}</span>${mark ? `<span class="mark">${mark}</span>` : ''}` +
+    `${note ? `<span class="note">${note}</span>` : ''}</div>` +
     `<span class="tag">${tag}</span></div>`;
 }
 
@@ -144,10 +302,11 @@ function renderIllustrations() {
   $('hero-art').innerHTML = '<div class="doors">' +
     staticDoor(1) + staticDoor(2, { prize: 'goat' }) + staticDoor(3, { mark: '?' }) + '</div>';
 
+  const yours = t('tag.yours');
   const scenes = {
-    pick: [staticDoor(1, { sel: true, tag: 'tvoje volba' }), staticDoor(2), staticDoor(3)],
-    reveal: [staticDoor(1, { sel: true, tag: 'tvoje volba' }), staticDoor(2), staticDoor(3, { prize: 'goat', tag: 'moderátor' })],
-    choice: [staticDoor(1, { sel: true, mark: '?', tag: 'zůstat?' }), staticDoor(2, { mark: '?', tag: 'změnit?' }), staticDoor(3, { prize: 'goat' })],
+    pick: [staticDoor(1, { sel: true, tag: yours }), staticDoor(2), staticDoor(3)],
+    reveal: [staticDoor(1, { sel: true, tag: yours }), staticDoor(2), staticDoor(3, { prize: 'goat', tag: t('tag.host') })],
+    choice: [staticDoor(1, { sel: true, mark: '?', tag: t('tag.stay?') }), staticDoor(2, { mark: '?', tag: t('tag.switch?') }), staticDoor(3, { prize: 'goat' })],
   };
   document.querySelectorAll('.step-art').forEach((el) => {
     el.innerHTML = '<div class="doors">' + scenes[el.dataset.scene].join('') + '</div>';
@@ -155,19 +314,20 @@ function renderIllustrations() {
 
   // Tři možné polohy auta, hráč má dveře 1.
   const cases = [
-    { car: 0, open: 'obě kozy, otevře 2 nebo 3', openDoor: 2, stay: true },
-    { car: 1, open: 'musí otevřít 3', openDoor: 2, stay: false },
-    { car: 2, open: 'musí otevřít 2', openDoor: 1, stay: false },
+    { car: 0, open: t('case.both'), openDoor: 2, stay: true },
+    { car: 1, open: t('case.must', 3), openDoor: 2, stay: false },
+    { car: 2, open: t('case.must', 2), openDoor: 1, stay: false },
   ];
   $('cases').innerHTML = cases.map((c) => {
     const doors = [0, 1, 2].map((k) => staticDoor(k + 1, {
       prize: k === c.car ? 'car' : 'goat',
       sel: k === 0,
       cls: k === c.openDoor ? 'by-host' : 'peek',
+      note: k === c.openDoor ? t('note.opened') : '',
     })).join('');
-    const res = (ok, label) => `<span class="badge ${ok ? 'win' : 'lose'}">${label}: ${ok ? 'auto' : 'koza'}</span>`;
-    return `<div class="case"><div class="case-label"><strong>Auto za ${c.car + 1}</strong><span>moderátor ${c.open}</span></div>` +
-      `<div class="doors">${doors}</div><div class="case-res">${res(c.stay, 'Zůstat')}${res(!c.stay, 'Změnit')}</div></div>`;
+    const res = (ok, label) => `<span class="badge ${ok ? 'win' : 'lose'}">${label}: ${ok ? t('w.car') : t('w.goat')}</span>`;
+    return `<div class="case"><div class="case-label"><strong>${t('case.car', c.car + 1)}</strong><span>${c.open}</span></div>` +
+      `<div class="doors">${doors}</div><div class="case-res">${res(c.stay, t('w.stay'))}${res(!c.stay, t('w.switch'))}</div></div>`;
   }).join('');
 
   // 100 dveří: vybral 1, moderátor nechal zavřené 58, zbytek otevřel.
@@ -180,39 +340,58 @@ function renderIllustrations() {
 }
 
 /* ---------- Ruční hra ---------- */
+// Fáze: pick → opening → decide → revealing → done. Texty se vždy skládají z tohoto stavu
+// (renderGameText), takže je jde kdykoli přeložit.
 const game = {
-  car: 0, pick: -1, opened: -1, phase: 'pick', // pick → decide → done
+  car: 0, pick: -1, opened: -1, final: -1, switched: false, won: false, phase: 'pick',
   stats: store.get('mh-game', { stay: [0, 0], switch: [0, 0] }), // [výhry, hry]
 };
 const doorEls = [...document.querySelectorAll('#doors .door')];
 const tagEls = [...document.querySelectorAll('#doors .tag')];
 doorEls.forEach((d, i) => { d.innerHTML = `<span class="behind"></span><span class="leaf">${leafSvg(i + 1)}</span>`; });
+const otherDoor = () => [0, 1, 2].find((k) => k !== game.pick && k !== game.opened);
+
+function renderGameText() {
+  const g = game;
+  const after = g.phase === 'revealing' || g.phase === 'done';
+  let st, cls = '';
+  if (g.phase === 'pick') st = t('st.pick');
+  else if (g.phase === 'opening') st = t('st.opening');
+  else if (g.phase === 'decide') st = t('st.decide', g.opened + 1, g.pick + 1, otherDoor() + 1);
+  else if (g.phase === 'revealing') st = t('st.revealing');
+  else { st = t('st.result', g.switched, g.final + 1, g.won, g.car + 1); cls = g.won ? 'win' : 'lose'; }
+  const el = $('game-status');
+  el.textContent = st;
+  el.className = 'status' + (cls ? ' ' + cls : '');
+
+  const tags = ['', '', ''], sel = [false, false, false];
+  if (g.pick >= 0) { tags[g.pick] = t('tag.yours'); sel[g.pick] = true; }
+  if (g.phase === 'decide' || after) tags[g.opened] = t('tag.host');
+  if (after) {
+    if (g.switched) { tags[g.pick] = t('tag.orig'); sel[g.pick] = false; }
+    tags[g.final] = t('tag.final'); sel[g.final] = true;
+  }
+  tagEls.forEach((el, i) => { el.textContent = tags[i]; el.className = 'tag' + (sel[i] ? ' sel' : ''); });
+
+  doorEls.forEach((d, i) => {
+    let a;
+    if (d.classList.contains('open')) a = t('doorIs', i + 1, i === g.car);
+    else if (g.phase === 'decide' && i === g.pick) a = t('doorStay', i + 1);
+    else if (g.phase === 'decide' && i === otherDoor()) a = t('doorSwitch', i + 1);
+    else a = t('door', i + 1);
+    d.setAttribute('aria-label', a);
+  });
+  if (g.opened >= 0) {
+    $('btn-stay').textContent = t('btnStay', g.pick + 1);
+    $('btn-switch').textContent = t('btnSwitch', otherDoor() + 1);
+  }
+}
 
 function newGame() {
-  game.car = randInt(3);
-  game.pick = -1;
-  game.opened = -1;
-  game.phase = 'pick';
-  doorEls.forEach((d, i) => {
-    d.className = 'door';
-    d.disabled = false;
-    d.setAttribute('aria-label', 'Dveře ' + (i + 1));
-    tagEls[i].textContent = '';
-    tagEls[i].className = 'tag';
-  });
-  setStatus('Vyber si jedny dveře.');
+  Object.assign(game, { car: randInt(3), pick: -1, opened: -1, final: -1, switched: false, won: false, phase: 'pick' });
+  doorEls.forEach((d) => { d.className = 'door'; d.disabled = false; });
   $('btn-stay').hidden = $('btn-switch').hidden = $('btn-next').hidden = true;
-}
-
-function setStatus(text, cls) {
-  const el = $('game-status');
-  el.textContent = text;
-  el.className = 'status' + (cls ? ' ' + cls : '');
-}
-
-function setTag(i, text, cls) {
-  tagEls[i].textContent = text;
-  tagEls[i].className = 'tag' + (cls ? ' ' + cls : '');
+  renderGameText();
 }
 
 function openDoor(i) {
@@ -220,7 +399,6 @@ function openDoor(i) {
   const isCar = i === game.car;
   d.querySelector('.behind').innerHTML = prizeSvg(isCar ? 'car' : 'goat');
   d.classList.add('open', isCar ? 'car' : 'goat');
-  d.setAttribute('aria-label', `Dveře ${i + 1}: ${isCar ? 'auto' : 'koza'}`);
 }
 
 function pickDoor(i) {
@@ -230,52 +408,40 @@ function pickDoor(i) {
   const goats = [0, 1, 2].filter((k) => k !== i && k !== game.car);
   game.opened = goats[randInt(goats.length)];
   doorEls[i].classList.add('selected');
-  setTag(i, 'tvoje volba', 'sel');
   doorEls.forEach((d) => { d.disabled = true; });
-  game.phase = 'decide';
-  setStatus('Moderátor otevírá dveře…');
+  game.phase = 'opening';
+  renderGameText();
   setTimeout(() => {
     openDoor(game.opened);
-    setTag(game.opened, 'moderátor');
-    const other = [0, 1, 2].find((k) => k !== i && k !== game.opened);
-    setStatus(`Za dveřmi ${game.opened + 1} je koza. Zůstaneš u dveří ${i + 1}, nebo změníš na ${other + 1}? Klikni na dveře, nebo na tlačítko.`);
+    game.phase = 'decide';
     // Rozhodnout jde i kliknutím na dveře: vlastní = zůstat, druhé zavřené = změnit.
-    doorEls[i].disabled = doorEls[other].disabled = false;
-    doorEls[i].setAttribute('aria-label', `Zůstat u dveří ${i + 1}`);
-    doorEls[other].setAttribute('aria-label', `Změnit na dveře ${other + 1}`);
-    $('btn-stay').textContent = `Zůstat u ${i + 1}`;
-    $('btn-switch').textContent = `Změnit na ${other + 1}`;
+    doorEls[i].disabled = doorEls[otherDoor()].disabled = false;
     $('btn-stay').hidden = $('btn-switch').hidden = false;
+    renderGameText();
     $('btn-stay').focus({ preventScroll: true });
   }, 450);
 }
 
 function decide(switched) {
-  if (game.phase !== 'decide' || game.opened < 0 || $('btn-stay').hidden) return;
-  const final = switched ? [0, 1, 2].find((k) => k !== game.pick && k !== game.opened) : game.pick;
+  if (game.phase !== 'decide') return;
+  const final = switched ? otherDoor() : game.pick;
   const won = final === game.car;
+  Object.assign(game, { final, switched, won, phase: 'revealing' });
   const s = game.stats[switched ? 'switch' : 'stay'];
   s[0] += won ? 1 : 0;
   s[1] += 1;
   store.set('mh-game', game.stats);
 
-  doorEls.forEach((d) => d.classList.remove('selected'));
+  doorEls.forEach((d) => { d.classList.remove('selected'); d.disabled = true; });
   doorEls[final].classList.add('selected');
-  setTag(final, 'konečná volba', 'sel');
-  if (switched) setTag(game.pick, 'původní volba');
-  game.phase = 'done';
-  doorEls.forEach((d) => { d.disabled = true; });
   $('btn-stay').hidden = $('btn-switch').hidden = true;
-  setStatus('Otevírám…');
+  renderGameText();
   setTimeout(() => {
     [0, 1, 2].forEach((k) => { if (k !== game.opened) openDoor(k); });
     doorEls[final].classList.add(won ? 'won' : 'lost');
-    setStatus(
-      (switched ? `Změnil jsi na dveře ${final + 1}. ` : `Zůstal jsi u dveří ${final + 1}. `) +
-        (won ? 'Vyhráváš auto!' : `Koza. Auto bylo za dveřmi ${game.car + 1}.`),
-      won ? 'win' : 'lose',
-    );
+    game.phase = 'done';
     $('btn-next').hidden = false;
+    renderGameText();
     $('btn-next').focus({ preventScroll: true });
     renderGameStats();
   }, 350);
@@ -284,7 +450,7 @@ function decide(switched) {
 function renderGameStats() {
   for (const k of ['stay', 'switch']) {
     const [w, n] = game.stats[k];
-    $('st-' + k).textContent = `${fmtInt(w)} / ${fmtInt(n)} výher`;
+    $('st-' + k).textContent = t('wins', fmtInt(w), fmtInt(n));
     $('st-' + k + '-p').textContent = n ? fmtPct(w / n) : '–';
     $('st-' + k + '-bar').style.width = (n ? (w / n) * 100 : 0) + '%';
   }
@@ -339,7 +505,7 @@ function drawChart(canvas, series, n, total, range) {
   ctx.textBaseline = 'middle';
   for (let p = 0; p <= 1.0001; p += 0.25) {
     ctx.beginPath(); ctx.moveTo(pad.l, y(p)); ctx.lineTo(w - pad.r, y(p)); ctx.stroke();
-    ctx.fillText(Math.round(p * 100) + ' %', pad.l - 6, y(p));
+    ctx.fillText(Math.round(p * 100) + pctSuffix(), pad.l - 6, y(p));
   }
   ctx.textAlign = 'center';
   ctx.textBaseline = 'top';
@@ -349,7 +515,7 @@ function drawChart(canvas, series, n, total, range) {
     ctx.textAlign = 'right';
     ctx.fillText(gamesWord(total), x(total), h - pad.b + 8);
   } else {
-    ctx.fillText('Spusť simulaci', pad.l + pw / 2, pad.t + ph / 2 + 10);
+    ctx.fillText(t('chart.empty'), pad.l + pw / 2, pad.t + ph / 2 + 10);
   }
 
   const lines = [
@@ -376,12 +542,12 @@ function drawChart(canvas, series, n, total, range) {
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   let lx = pad.l;
-  for (const [label, color] of [['zůstat', cssVar('--stay')], ['změnit', cssVar('--switch')], ['teorie', muted]]) {
+  for (const [key, color] of [['chart.stay', cssVar('--stay')], ['chart.switch', cssVar('--switch')], ['chart.theory', muted]]) {
     ctx.strokeStyle = color; ctx.lineWidth = 2;
-    if (label === 'teorie') ctx.setLineDash([5, 4]);
+    if (key === 'chart.theory') ctx.setLineDash([5, 4]);
     ctx.beginPath(); ctx.moveTo(lx, 10); ctx.lineTo(lx + 16, 10); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = muted; ctx.fillText(label, lx + 21, 10);
+    ctx.fillStyle = muted; ctx.fillText(t(key), lx + 21, 10);
     lx += 78;
   }
 }
@@ -389,7 +555,7 @@ function drawChart(canvas, series, n, total, range) {
 /* ---------- Simulace ---------- */
 const TICKER = 48;
 let sim = null;        // běžící simulace
-let lastChart = null;  // { series, n, total } posledního běhu
+let lastSim = null;    // poslední dokončená simulace (živý panel, graf)
 let runs = store.get('mh-runs', []);
 
 function readSimInputs() {
@@ -408,15 +574,12 @@ function readSimInputs() {
 function updateRateHint() {
   const { total, dur } = readSimInputs();
   const el = $('rate-hint');
-  if (!dur) {
-    el.textContent = 'Bez brzdy: prohlížeč hraje, co nejrychleji umí (řádově miliony her za sekundu).';
-    return;
-  }
+  if (!dur) { el.textContent = t('rate.fast'); return; }
   const perSec = total / dur;
   const interval = (dur * 1000) / total;
-  let t = `≈ ${fmtSig(perSec)} ${plural(Math.round(perSec), 'hra', 'hry', 'her')} za sekundu, tedy jedna hra každých ${fmtInterval(interval)}.`;
-  if (interval < 16.7) t += ` Obrazovka se překresluje asi 60× za sekundu, takže na jeden snímek připadne kolem ${fmtSig(perSec / 60)} her.`;
-  el.textContent = t;
+  let s = t('rate', fmtSig(perSec), Math.round(perSec), fmtInterval(interval));
+  if (interval < 16.7) s += t('rate.frame', fmtSig(perSec / 60));
+  el.textContent = s;
 }
 
 function showBars(pStay, pSwitch, n, empty) {
@@ -436,7 +599,7 @@ function renderLive(s) {
     const g = gameDetail(s.seed, s.n, s.done - 1);
     $('live-stay-tiles').innerHTML = tilesHtml(s.n, g.stay);
     $('live-switch-tiles').innerHTML = tilesHtml(s.n, g.sw);
-    const res = (ok) => `<span class="badge ${ok ? 'win' : 'lose'}">${ok ? 'auto' : 'koza'}</span>`;
+    const res = (ok) => `<span class="badge ${ok ? 'win' : 'lose'}">${ok ? t('w.car') : t('w.goat')}</span>`;
     $('live-stay-res').innerHTML = res(g.stay.win);
     $('live-switch-res').innerHTML = res(g.sw.win);
     // posledních TICKER výsledků
@@ -451,6 +614,12 @@ function renderLive(s) {
     showBars(s.winStay / s.done, s.winSwitch / s.done, s.n);
   }
   drawChart($('chart'), s.series, s.n, s.total);
+}
+
+function renderLiveIdle() {
+  if (lastSim) { renderLive(lastSim); return; }
+  $('live-games').textContent = gamesWord(0);
+  $('live-time').textContent = fmtSeconds(0);
 }
 
 function simulate(total, n, dur) {
@@ -492,12 +661,16 @@ function simulate(total, n, dur) {
   });
 }
 
-function setRunning(on) {
+function renderRunButton() {
   const btn = $('btn-run');
-  btn.textContent = on ? 'Zastavit' : 'Spustit znovu';
-  btn.classList.toggle('stop', on);
+  btn.textContent = sim ? t('stop') : lastSim ? t('runAgain') : t('run');
+  btn.classList.toggle('stop', !!sim);
+}
+
+function setRunning(on) {
   for (const id of ['sim-n', 'sim-custom', 'sim-doors', 'sim-dur', 'sim-dur-custom']) $(id).disabled = on;
   $('live').classList.toggle('running', on);
+  renderRunButton();
 }
 
 $('sim-form').addEventListener('submit', async (e) => {
@@ -505,11 +678,12 @@ $('sim-form').addEventListener('submit', async (e) => {
   if (sim) { sim.abort = true; return; }
   const { total, doors, dur } = readSimInputs();
   $('sim-doors').value = doors;
+  const running = simulate(total, doors, dur);
   setRunning(true);
-  const s = await simulate(total, doors, dur);
+  const s = await running;
+  if (s.done) lastSim = s;
   setRunning(false);
   if (!s.done) return;
-  lastChart = { series: s.series, n: doors, total };
   runs.push({
     id: (runs.at(-1)?.id || 0) + 1,
     time: Date.now(), doors, games: s.done, planned: total, aborted: s.done < total,
@@ -521,13 +695,21 @@ $('sim-form').addEventListener('submit', async (e) => {
 
 /* ---------- Historie ---------- */
 let openRunId = null;
+let detailPage = 0;
 const replayCache = new Map(); // id běhu → přepočítaný průběh
 
 function renderRuns(highlightNewest) {
   const body = $('runs-body');
   const foot = $('runs-foot');
   if (!runs.length) {
-    body.innerHTML = '<tr class="empty"><td colspan="12">Zatím žádný běh. Spusť simulaci.</td></tr>';
+    body.innerHTML = '';
+    const tr = document.createElement('tr');
+    tr.className = 'empty';
+    const td = document.createElement('td');
+    td.colSpan = 12;
+    td.textContent = t('hist.empty');
+    tr.append(td);
+    body.append(tr);
     foot.innerHTML = '';
     return;
   }
@@ -541,12 +723,12 @@ function renderRuns(highlightNewest) {
     const b = document.createElement('button');
     b.className = 'chev';
     b.setAttribute('aria-expanded', r.id === openRunId ? 'true' : 'false');
-    b.setAttribute('aria-label', `Detail běhu ${r.id}`);
+    b.setAttribute('aria-label', t('hist.detailAria', r.id));
     toggle.append(b);
     tr.append(toggle);
     [
       r.id,
-      new Date(r.time).toLocaleTimeString('cs-CZ'),
+      new Date(r.time).toLocaleTimeString(LOC),
       r.doors,
       fmtInt(r.games) + (r.aborted ? ' ✕' : ''),
       r.elapsed != null ? fmtSeconds(r.elapsed / 1000) : '–',
@@ -557,7 +739,7 @@ function renderRuns(highlightNewest) {
       fmtPct(th),
       fmtPp(ps - th),
     ].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.append(td); });
-    if (r.aborted) tr.title = `Zastaveno po ${fmtInt(r.games)} z ${fmtInt(r.planned)} her`;
+    if (r.aborted) tr.title = t('hist.aborted', fmtInt(r.games), fmtInt(r.planned));
     tr.addEventListener('click', () => toggleDetail(r.id));
     rows.push(tr);
     if (r.id === openRunId) rows.push(buildDetail(r));
@@ -577,7 +759,7 @@ function renderRuns(highlightNewest) {
     const ps = g.winSwitch / g.games;
     [
       '', 'Σ',
-      `${g.runs} ${plural(g.runs, 'běh', 'běhy', 'běhů')}`,
+      t('hist.runs', g.runs),
       doors,
       fmtInt(g.games),
       '',
@@ -594,6 +776,7 @@ function renderRuns(highlightNewest) {
 
 function toggleDetail(id) {
   openRunId = openRunId === id ? null : id;
+  detailPage = 0;
   renderRuns(false);
 }
 
@@ -652,34 +835,35 @@ function buildDetail(r) {
   tr.addEventListener('click', (e) => e.stopPropagation());
 
   if (!r.seed) {
-    td.innerHTML = '<div class="detail-box"><p class="muted">Tenhle běh je ze starší verze stránky a jednotlivé hry se u něj neuložily. U nových běhů detail funguje.</p></div>';
+    td.innerHTML = '<div class="detail-box"><p class="muted"></p></div>';
+    td.querySelector('p').textContent = t('d.old');
     return tr;
   }
   const n = r.doors;
   const speed = r.elapsed ? r.games / (r.elapsed / 1000) : 0;
   td.innerHTML = `<div class="detail-box">
     <div class="detail-facts">
-      <div><span>Her</span><strong>${fmtInt(r.games)}${r.aborted ? ` z ${fmtInt(r.planned)} (zastaveno)` : ''}</strong></div>
-      <div><span>Dveří</span><strong>${n}</strong></div>
-      <div><span>Trvání</span><strong>${fmtSeconds(r.elapsed / 1000)}${r.dur ? ` (nastaveno ${fmtSeconds(r.dur)})` : ' (co nejrychleji)'}</strong></div>
-      <div><span>Rychlost</span><strong>${speed ? '≈ ' + fmtSig(speed) + ' her/s' : '–'}</strong></div>
-      <div><span>Zůstat</span><strong class="c-stay">${fmtPct(r.winStay / r.games)}</strong></div>
-      <div><span>Změnit</span><strong class="c-switch">${fmtPct(r.winSwitch / r.games)}</strong></div>
+      <div><span>${t('d.games')}</span><strong>${fmtInt(r.games)}${r.aborted ? t('d.of', fmtInt(r.planned)) : ''}</strong></div>
+      <div><span>${t('d.doors')}</span><strong>${n}</strong></div>
+      <div><span>${t('d.dur')}</span><strong>${fmtSeconds(r.elapsed / 1000)}${r.dur ? t('d.set', fmtSeconds(r.dur)) : t('d.fastest')}</strong></div>
+      <div><span>${t('d.speed')}</span><strong>${speed ? '≈ ' + fmtSig(speed) + ' ' + t('d.perSec') : '–'}</strong></div>
+      <div><span>${t('w.stay')}</span><strong class="c-stay">${fmtPct(r.winStay / r.games)}</strong></div>
+      <div><span>${t('w.switch')}</span><strong class="c-switch">${fmtPct(r.winSwitch / r.games)}</strong></div>
     </div>
-    <div class="detail-chart"><canvas role="img" aria-label="Vývoj úspěšnosti v běhu ${r.id}"></canvas>
-      <p class="hint">Kliknutím do grafu skočíš na hry v tom místě. Podbarvená je zobrazená stránka.</p></div>
-    <div class="detail-loading">Přepočítávám hry… <span>0 %</span></div>
+    <div class="detail-chart"><canvas role="img" aria-label="${t('d.chartAria', r.id)}"></canvas>
+      <p class="hint">${t('d.chartHint')}</p></div>
+    <div class="detail-loading">${t('d.loading')} <span>0 %</span></div>
     <div class="games" hidden>
       <div class="pager">
-        <button class="btn sm" data-go="first" aria-label="První stránka">«</button>
-        <button class="btn sm" data-go="prev" aria-label="Předchozí stránka">‹</button>
+        <button class="btn sm" data-go="first" aria-label="${t('d.first')}">«</button>
+        <button class="btn sm" data-go="prev" aria-label="${t('d.prev')}">‹</button>
         <span class="pager-info"></span>
-        <button class="btn sm" data-go="next" aria-label="Další stránka">›</button>
-        <button class="btn sm" data-go="last" aria-label="Poslední stránka">»</button>
-        <label class="jump">Hra č. <input type="number" min="1" max="${r.games}" inputmode="numeric"></label>
+        <button class="btn sm" data-go="next" aria-label="${t('d.next')}">›</button>
+        <button class="btn sm" data-go="last" aria-label="${t('d.last')}">»</button>
+        <label class="jump">${t('d.jump')} <input type="number" min="1" max="${r.games}" inputmode="numeric"></label>
       </div>
       <div class="table-wrap"><table class="games-table">
-        <thead><tr><th>Hra</th><th>Zůstává</th><th></th><th>Mění</th><th></th><th>Průběžně zůstat</th><th>Průběžně změnit</th></tr></thead>
+        <thead><tr><th>${t('d.colGame')}</th><th>${t('d.colStayer')}</th><th></th><th>${t('d.colSwitcher')}</th><th></th><th>${t('d.cumStay')}</th><th>${t('d.cumSwitch')}</th></tr></thead>
         <tbody></tbody>
       </table></div>
     </div>
@@ -691,19 +875,21 @@ function buildDetail(r) {
   const tbody = box.querySelector('tbody');
   const info = box.querySelector('.pager-info');
   const jump = box.querySelector('.jump input');
+  const loading = box.querySelector('.detail-loading');
   const pages = Math.ceil(r.games / PAGE);
-  let page = 0, rep = null;
+  let rep = null;
 
   const tilesOrText = (g, switched) => {
-    const t = n <= 12 ? tilesHtml(n, g) : '';
-    const txt = `auto ${g.car + 1}, volba ${g.pick + 1}` + (switched ? ` → ${g.final + 1}` : '');
-    return `<td class="g-cell ${switched ? 'p-switch' : 'p-stay'}">${t}<span class="g-txt">${txt}</span></td>`;
+    const tl = n <= 12 ? tilesHtml(n, g) : '';
+    const txt = t('d.cell', g.car + 1, g.pick + 1) + (switched ? ` → ${g.final + 1}` : '');
+    return `<td class="g-cell ${switched ? 'p-switch' : 'p-stay'}">${tl}<span class="g-txt">${txt}</span></td>`;
   };
-  const badge = (ok) => `<td><span class="badge ${ok ? 'win' : 'lose'}">${ok ? 'auto' : 'koza'}</span></td>`;
+  const badge = (ok) => `<td><span class="badge ${ok ? 'win' : 'lose'}">${ok ? t('w.car') : t('w.goat')}</span></td>`;
+  const range = () => [detailPage * PAGE, Math.min(r.games, detailPage * PAGE + PAGE)];
 
   function showPage(p) {
-    page = Math.min(pages - 1, Math.max(0, p));
-    const a = page * PAGE, b = Math.min(r.games, a + PAGE);
+    detailPage = Math.min(pages - 1, Math.max(0, p));
+    const [a, b] = range();
     let [ws, ww] = cumulativeAt(r, rep, a);
     let html = '';
     for (let i = a; i < b; i++) {
@@ -714,16 +900,16 @@ function buildDetail(r) {
         `${tilesOrText(g.sw, true)}${badge(g.sw.win)}<td>${fmtPct(ws / (i + 1))}</td><td>${fmtPct(ww / (i + 1))}</td></tr>`;
     }
     tbody.innerHTML = html;
-    info.textContent = `hry ${fmtInt(a + 1)}–${fmtInt(b)} z ${fmtInt(r.games)}`;
-    box.querySelector('[data-go="first"]').disabled = box.querySelector('[data-go="prev"]').disabled = page === 0;
-    box.querySelector('[data-go="next"]').disabled = box.querySelector('[data-go="last"]').disabled = page === pages - 1;
+    info.textContent = t('d.range', fmtInt(a + 1), fmtInt(b), fmtInt(r.games));
+    box.querySelector('[data-go="first"]').disabled = box.querySelector('[data-go="prev"]').disabled = detailPage === 0;
+    box.querySelector('[data-go="next"]').disabled = box.querySelector('[data-go="last"]').disabled = detailPage === pages - 1;
     drawChart(canvas, rep.series, n, r.games, [a, b]);
   }
 
   box.querySelector('.pager').addEventListener('click', (e) => {
     const go = e.target.closest('[data-go]')?.dataset.go;
     if (!go) return;
-    showPage({ first: 0, prev: page - 1, next: page + 1, last: pages - 1 }[go]);
+    showPage({ first: 0, prev: detailPage - 1, next: detailPage + 1, last: pages - 1 }[go]);
   });
   jump.addEventListener('change', () => {
     const v = parseInt(jump.value, 10);
@@ -739,36 +925,77 @@ function buildDetail(r) {
   // Po vložení do stránky (kvůli rozměrům plátna) přepočítat průběh.
   requestAnimationFrame(() => {
     drawChart(canvas, [], n, r.games);
-    replayRun(r, (f) => { box.querySelector('.detail-loading span').textContent = Math.round(f * 100) + ' %'; })
+    replayRun(r, (f) => { loading.querySelector('span').textContent = Math.round(f * 100) + pctSuffix(); })
       .then((res) => {
         rep = res;
-        box.querySelector('.detail-loading').hidden = true;
-        if (!rep.ok) {
-          box.querySelector('.detail-loading').hidden = false;
-          box.querySelector('.detail-loading').textContent = 'Přehrání nesedí s uloženým výsledkem (běh z jiné verze?).';
-        }
+        loading.hidden = true;
+        if (!rep.ok) { loading.hidden = false; loading.textContent = t('d.mismatch'); }
         gamesEl.hidden = false;
-        showPage(0);
+        showPage(detailPage);
       });
   });
-  box.redraw = () => { if (rep) drawChart(canvas, rep.series, n, r.games, [page * PAGE, Math.min(r.games, page * PAGE + PAGE)]); };
+  box.redraw = () => { if (rep) drawChart(canvas, rep.series, n, r.games, range()); };
   return tr;
 }
 
 function exportCsv() {
   const head = ['beh', 'cas', 'dveri', 'her', 'zastaveno', 'trvani_s', 'vyhry_zustat', 'podil_zustat', 'vyhry_zmenit', 'podil_zmenit', 'teorie_zmenit', 'seminko'];
+  const headEn = ['run', 'time', 'doors', 'games', 'stopped', 'duration_s', 'stay_wins', 'stay_rate', 'switch_wins', 'switch_rate', 'switch_theory', 'seed'];
   const rows = runs.map((r) => [
     r.id, new Date(r.time).toISOString(), r.doors, r.games, r.aborted ? 1 : 0,
     r.elapsed != null ? (r.elapsed / 1000).toFixed(2) : '', r.winStay,
     (r.winStay / r.games).toFixed(6), r.winSwitch, (r.winSwitch / r.games).toFixed(6), ((r.doors - 1) / r.doors).toFixed(6),
     r.seed ? r.seed.map((x) => x.toString(16).padStart(8, '0')).join('') : '',
   ]);
-  const csv = [head, ...rows].map((r) => r.join(';')).join('\r\n');
+  const csv = [LANG === 'cs' ? head : headEn, ...rows].map((r) => r.join(';')).join('\r\n');
   const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
-  const a = Object.assign(document.createElement('a'), { href: url, download: 'monty-hall-behy.csv' });
+  const a = Object.assign(document.createElement('a'), { href: url, download: LANG === 'cs' ? 'monty-hall-behy.csv' : 'monty-hall-runs.csv' });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+/* ---------- Jazyk ---------- */
+function detectLang() {
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (q === 'cs' || q === 'en') return q;
+  } catch { /* nevadí */ }
+  const saved = store.get('mh-lang', null);
+  if (saved === 'cs' || saved === 'en') return saved;
+  const prefs = navigator.languages || [navigator.language || ''];
+  return prefs.some((l) => /^(cs|sk)\b/i.test(l)) ? 'cs' : 'en';
+}
+
+function applyLang(lang) {
+  LANG = lang;
+  LOC = lang === 'cs' ? 'cs-CZ' : 'en-US';
+  document.documentElement.lang = lang;
+  document.title = t('meta.title');
+  document.querySelector('meta[name="description"]').setAttribute('content', t('meta.desc'));
+  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+  document.querySelectorAll('.lang [data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'));
+
+  renderIllustrations();
+  renderGameText();
+  renderGameStats();
+  updateRateHint();
+  renderRunButton();
+  renderRuns(false);
+  if (!sim) { renderLiveIdle(); redrawCharts(); }
+}
+
+document.querySelectorAll('.lang [data-lang]').forEach((b) => b.addEventListener('click', () => {
+  if (b.dataset.lang === LANG) return;
+  store.set('mh-lang', b.dataset.lang);
+  applyLang(b.dataset.lang);
+  // ať odkaz se ?lang= nepřebíjí volbu po obnovení
+  try {
+    const u = new URL(location.href);
+    if (u.searchParams.has('lang')) { u.searchParams.set('lang', b.dataset.lang); history.replaceState(null, '', u); }
+  } catch { /* nevadí */ }
+}));
 
 /* ---------- Ovládání ---------- */
 $('sim-n').addEventListener('change', () => { $('sim-custom-wrap').hidden = $('sim-n').value !== 'custom'; updateRateHint(); });
@@ -777,7 +1004,7 @@ for (const id of ['sim-custom', 'sim-dur-custom']) $(id).addEventListener('input
 
 $('btn-csv').addEventListener('click', () => { if (runs.length) exportCsv(); });
 $('btn-clear').addEventListener('click', () => {
-  if (!runs.length || !confirm('Smazat celou historii běhů?')) return;
+  if (!runs.length || !confirm(t('clearConfirm'))) return;
   runs = [];
   openRunId = null;
   replayCache.clear();
@@ -787,7 +1014,7 @@ $('btn-clear').addEventListener('click', () => {
 
 function redrawCharts() {
   if (sim) return; // běžící simulace kreslí sama
-  if (lastChart) drawChart($('chart'), lastChart.series, lastChart.n, lastChart.total);
+  if (lastSim) drawChart($('chart'), lastSim.series, lastSim.n, lastSim.total);
   else drawChart($('chart'), [], parseInt($('sim-doors').value, 10) || 3, 1);
   document.querySelectorAll('.detail-box').forEach((b) => b.redraw?.());
 }
@@ -795,10 +1022,6 @@ window.addEventListener('resize', redrawCharts);
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', redrawCharts);
 
 /* ---------- Start ---------- */
-renderIllustrations();
 newGame();
-renderGameStats();
-renderRuns(false);
 showBars(0, 0, 3, true);
-updateRateHint();
-redrawCharts();
+applyLang(detectLang());

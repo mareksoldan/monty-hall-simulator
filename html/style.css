@@ -89,6 +89,10 @@ a { color: var(--accent); }
 .nav-in a:hover { background: var(--surface); color: var(--text); }
 .nav-in .brand { color: var(--text); font-weight: 800; margin-right: auto; padding-left: 0; }
 .nav-in .brand:hover { background: none; }
+.lang { display: flex; flex: none; margin-left: 8px; padding: 2px; gap: 2px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
+.lang button { padding: 3px 10px; border: 0; border-radius: 999px; font-size: .78rem; font-weight: 700; background: none; color: var(--muted); letter-spacing: .04em; }
+.lang button:hover { color: var(--text); }
+.lang button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
 .nav-explain::before, .nav-game::before, .nav-sim::before, .nav-hist::before {
   content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px;
 }
@@ -247,7 +251,7 @@ details.why h3 { margin-top: 18px; }
 .case .doors { gap: 6px; }
 .case .tag { display: none; }
 .case .door.peek .leaf { transform: rotateY(-60deg); opacity: .9; }
-.case .door.by-host::after { content: "otevřel"; position: absolute; top: 4px; left: 0; right: 0; text-align: center; font-size: .6rem; color: #fff; font-weight: 700; }
+.case .door .note { position: absolute; top: 4px; left: 0; right: 0; text-align: center; font-size: .6rem; color: #fff; font-weight: 700; }
 .case-label { display: grid; font-size: .9rem; }
 .case-label span { color: var(--muted); font-size: .8rem; }
 .case-res { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -397,6 +401,7 @@ footer { border-top: 1px solid var(--border); padding-top: 16px; color: var(--mu
 @media (max-width: 520px) {
   .card { padding: 18px 14px; border-radius: 14px; }
   .nav-in .brand { display: none; }
+  .lang { order: -1; margin: 0 6px 0 0; }
   .stage { padding: 14px 12px 0; }
   .stage .doors { gap: 12px; }
   .stats { grid-template-columns: 1fr; }

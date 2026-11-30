@@ -11,13 +11,17 @@
 </head>
 <body>
 
-<nav class="topnav" aria-label="Sekce stránky">
+<nav class="topnav" data-i18n-aria="nav.aria" aria-label="Sekce stránky">
   <div class="nav-in">
     <a class="brand" href="#top">Monty Hall</a>
-    <a href="#jak" class="nav-explain">Jak to funguje</a>
-    <a href="#hra" class="nav-game">Zahraj si</a>
-    <a href="#simulace" class="nav-sim">Simulace</a>
-    <a href="#historie" class="nav-hist">Historie</a>
+    <a href="#jak" class="nav-explain" data-i18n="nav.explain">Jak to funguje</a>
+    <a href="#hra" class="nav-game" data-i18n="nav.game">Zahraj si</a>
+    <a href="#simulace" class="nav-sim" data-i18n="nav.sim">Simulace</a>
+    <a href="#historie" class="nav-hist" data-i18n="nav.hist">Historie</a>
+    <div class="lang" role="group" data-i18n-aria="lang.aria" aria-label="Jazyk">
+      <button type="button" data-lang="cs" lang="cs" title="Čeština">CS</button>
+      <button type="button" data-lang="en" lang="en" title="English">EN</button>
+    </div>
   </div>
 </nav>
 
@@ -25,13 +29,13 @@
 
 <header class="hero">
   <div class="hero-text">
-    <p class="eyebrow">Hádanka z televizní soutěže</p>
-    <h1>Zůstat, nebo změnit?</h1>
-    <p class="lead">Troje dveře, za jedněmi auto, za dvěma koza. Vybereš si, moderátor otevře jiné dveře s kozou
+    <p class="eyebrow" data-i18n="hero.eyebrow">Hádanka z televizní soutěže</p>
+    <h1 data-i18n="hero.h1">Zůstat, nebo změnit?</h1>
+    <p class="lead" data-i18n-html="hero.lead">Troje dveře, za jedněmi auto, za dvěma koza. Vybereš si, moderátor otevře jiné dveře s kozou
     a nabídne ti změnu. Většina lidí tipuje 50 na 50. Ve skutečnosti změna vyhrává ve <strong>2 ze 3</strong> případů.</p>
     <div class="hero-cta">
-      <a class="btn primary" href="#hra">Zahrát si</a>
-      <a class="btn" href="#simulace">Pustit simulaci</a>
+      <a class="btn primary" href="#hra" data-i18n="hero.play">Zahrát si</a>
+      <a class="btn" href="#simulace" data-i18n="hero.sim">Pustit simulaci</a>
     </div>
   </div>
   <div class="hero-art" id="hero-art" aria-hidden="true"></div>
@@ -41,51 +45,51 @@
   <div class="sec-head">
     <span class="sec-num">1</span>
     <div>
-      <h2 id="jak-h">Jak to funguje</h2>
-      <p class="sec-sub">Pravidla ve třech krocích.</p>
+      <h2 id="jak-h" data-i18n="ex.h">Jak to funguje</h2>
+      <p class="sec-sub" data-i18n="ex.sub">Pravidla ve třech krocích.</p>
     </div>
   </div>
 
   <ol class="steps">
     <li class="step">
       <div class="step-art" data-scene="pick" aria-hidden="true"></div>
-      <h3><span class="step-n">1</span> Vybereš si dveře</h3>
-      <p>Za jedněmi je auto, za dvěma koza. Nevíš, kde co je.</p>
+      <h3><span class="step-n">1</span> <span data-i18n="ex.s1h">Vybereš si dveře</span></h3>
+      <p data-i18n="ex.s1p">Za jedněmi je auto, za dvěma koza. Nevíš, kde co je.</p>
     </li>
     <li class="step">
       <div class="step-art" data-scene="reveal" aria-hidden="true"></div>
-      <h3><span class="step-n">2</span> Moderátor otevře kozu</h3>
-      <p>Ví, kde je auto, a vždycky otevře jiné dveře, za kterými je koza.</p>
+      <h3><span class="step-n">2</span> <span data-i18n="ex.s2h">Moderátor otevře kozu</span></h3>
+      <p data-i18n="ex.s2p">Ví, kde je auto, a vždycky otevře jiné dveře, za kterými je koza.</p>
     </li>
     <li class="step">
       <div class="step-art" data-scene="choice" aria-hidden="true"></div>
-      <h3><span class="step-n">3</span> Zůstaneš, nebo změníš?</h3>
-      <p>Zbývají dvoje zavřené dveře. Vypadá to na 50 na 50, ale není.</p>
+      <h3><span class="step-n">3</span> <span data-i18n="ex.s3h">Zůstaneš, nebo změníš?</span></h3>
+      <p data-i18n="ex.s3p">Zbývají dvoje zavřené dveře. Vypadá to na 50 na 50, ale není.</p>
     </li>
   </ol>
 
   <div class="verdict">
     <div class="verdict-item stay">
-      <span class="verdict-label">Zůstat</span>
+      <span class="verdict-label" data-i18n="w.stay">Zůstat</span>
       <span class="verdict-big">1/3</span>
-      <span class="verdict-pct">≈ 33 %</span>
+      <span class="verdict-pct" data-i18n="ex.pct33">≈ 33 %</span>
     </div>
     <div class="verdict-item switch">
-      <span class="verdict-label">Změnit</span>
+      <span class="verdict-label" data-i18n="w.switch">Změnit</span>
       <span class="verdict-big">2/3</span>
-      <span class="verdict-pct">≈ 67 %</span>
+      <span class="verdict-pct" data-i18n="ex.pct67">≈ 67 %</span>
     </div>
   </div>
 
   <details class="why">
-    <summary>Proč to tak je?</summary>
-    <p>Řekněme, že sis vybral dveře 1. Auto může být za kterýmikoli dveřmi se stejnou pravděpodobností:</p>
+    <summary data-i18n="ex.why">Proč to tak je?</summary>
+    <p data-i18n="ex.why1">Řekněme, že sis vybral dveře 1. Auto může být za kterýmikoli dveřmi se stejnou pravděpodobností:</p>
     <div class="cases" id="cases"></div>
-    <p>Zůstat vyhraje jen tehdy, když jsi auto trefil hned napoprvé, a to je 1 ze 3.
+    <p data-i18n="ex.why2">Zůstat vyhraje jen tehdy, když jsi auto trefil hned napoprvé, a to je 1 ze 3.
     Ve zbylých 2 ze 3 případů moderátor musí nechat zavřené právě dveře s autem, takže změna vyhraje.</p>
-    <h3>Se 100 dveřmi je to vidět ještě líp</h3>
+    <h3 data-i18n="ex.h100">Se 100 dveřmi je to vidět ještě líp</h3>
     <div class="hundred" id="hundred" aria-hidden="true"></div>
-    <p>Vybereš jedny (modrý rámeček), moderátor otevře 98 dveří s kozou a nechá zavřené jen jedny další.
+    <p data-i18n="ex.p100">Vybereš jedny (modrý rámeček), moderátor otevře 98 dveří s kozou a nechá zavřené jen jedny další.
     Opravdu věříš, že jsi auto trefil napoprvé? Zůstat vyhraje v 1 %, změnit v 99 %.
     Počet dveří si můžeš nastavit v simulaci.</p>
   </details>
@@ -95,8 +99,8 @@
   <div class="sec-head">
     <span class="sec-num">2</span>
     <div>
-      <h2 id="hra-h">Zahraj si</h2>
-      <p class="sec-sub">Klikni na dveře. Hraj víckrát a sleduj počítadlo.</p>
+      <h2 id="hra-h" data-i18n="nav.game">Zahraj si</h2>
+      <p class="sec-sub" data-i18n="game.sub">Klikni na dveře. Hraj víckrát a sleduj počítadlo.</p>
     </div>
   </div>
 
@@ -116,64 +120,64 @@
   <div class="actions center">
     <button id="btn-stay" class="btn stay-btn" hidden>Zůstat</button>
     <button id="btn-switch" class="btn switch-btn" hidden>Změnit</button>
-    <button id="btn-next" class="btn primary" hidden>Další hra</button>
+    <button id="btn-next" class="btn primary" hidden data-i18n="game.next">Další hra</button>
   </div>
 
   <div class="stats">
     <div class="stat stay">
-      <span class="label">Když zůstaneš</span>
+      <span class="label" data-i18n="game.ifStay">Když zůstaneš</span>
       <span class="value" id="st-stay">0 / 0 výher</span>
       <div class="mini-bar"><div class="fill" id="st-stay-bar"></div><div class="theory th-third"></div></div>
-      <span class="pct"><span id="st-stay-p">–</span> <span class="theory-note">teorie 33,3 %</span></span>
+      <span class="pct"><span id="st-stay-p">–</span> <span class="theory-note" data-i18n="game.th33">teorie 33,3 %</span></span>
     </div>
     <div class="stat switch">
-      <span class="label">Když změníš</span>
+      <span class="label" data-i18n="game.ifSwitch">Když změníš</span>
       <span class="value" id="st-switch">0 / 0 výher</span>
       <div class="mini-bar"><div class="fill" id="st-switch-bar"></div><div class="theory th-twothirds"></div></div>
-      <span class="pct"><span id="st-switch-p">–</span> <span class="theory-note">teorie 66,7 %</span></span>
+      <span class="pct"><span id="st-switch-p">–</span> <span class="theory-note" data-i18n="game.th67">teorie 66,7 %</span></span>
     </div>
   </div>
-  <button id="btn-reset-game" class="link">Vynulovat počítadlo</button>
+  <button id="btn-reset-game" class="link" data-i18n="game.reset">Vynulovat počítadlo</button>
 </section>
 
 <section id="simulace" class="card sec-sim" aria-labelledby="sim-h">
   <div class="sec-head">
     <span class="sec-num">3</span>
     <div>
-      <h2 id="sim-h">Simulace</h2>
-      <p class="sec-sub">Dva počítačoví hráči: jeden vždy zůstane, druhý vždy změní. Každá hra se losuje znovu.</p>
+      <h2 id="sim-h" data-i18n="nav.sim">Simulace</h2>
+      <p class="sec-sub" data-i18n="sim.sub">Dva počítačoví hráči: jeden vždy zůstane, druhý vždy změní. Každá hra se losuje znovu.</p>
     </div>
   </div>
 
   <div class="sim-grid">
     <form id="sim-form" class="sim-form panel">
-      <label>Počet her
+      <label><span data-i18n="sim.n">Počet her</span>
         <select id="sim-n">
           <option value="100">100</option>
           <option value="1000">1 000</option>
           <option value="10000" selected>10 000</option>
           <option value="100000">100 000</option>
           <option value="1000000">1 000 000</option>
-          <option value="custom">vlastní…</option>
+          <option value="custom" data-i18n="sim.custom">vlastní…</option>
         </select>
       </label>
-      <label id="sim-custom-wrap" hidden>Vlastní počet her
+      <label id="sim-custom-wrap" hidden><span data-i18n="sim.nCustom">Vlastní počet her</span>
         <input id="sim-custom" type="number" min="1" max="10000000" step="1" value="5000" inputmode="numeric">
       </label>
-      <label>Počet dveří
+      <label><span data-i18n="sim.doors">Počet dveří</span>
         <input id="sim-doors" type="number" min="3" max="100" step="1" value="3" inputmode="numeric">
       </label>
-      <label>Jak dlouho má simulace trvat
+      <label><span data-i18n="sim.dur">Jak dlouho má simulace trvat</span>
         <select id="sim-dur">
-          <option value="0">co nejrychleji</option>
+          <option value="0" data-i18n="sim.fastest">co nejrychleji</option>
           <option value="5">5 s</option>
           <option value="10" selected>10 s</option>
           <option value="30">30 s</option>
           <option value="60">1 min</option>
-          <option value="custom">vlastní…</option>
+          <option value="custom" data-i18n="sim.custom">vlastní…</option>
         </select>
       </label>
-      <label id="sim-dur-custom-wrap" hidden>Vlastní délka (sekundy)
+      <label id="sim-dur-custom-wrap" hidden><span data-i18n="sim.durCustom">Vlastní délka (sekundy)</span>
         <input id="sim-dur-custom" type="number" min="1" max="3600" step="1" value="20" inputmode="numeric">
       </label>
       <p class="rate-hint" id="rate-hint"></p>
@@ -182,44 +186,46 @@
 
     <div class="live panel" id="live">
       <div class="live-head">
-        <span class="live-title">Průběh</span>
+        <span class="live-title" data-i18n="sim.progress">Průběh</span>
         <span class="live-meta"><span id="live-games">0 her</span> · <span id="live-time">0,0 s</span></span>
       </div>
       <progress id="sim-progress" max="1" value="0"></progress>
 
       <div class="player p-stay">
-        <div class="player-head"><span class="dot stay"></span>Zůstává <span class="res" id="live-stay-res"></span></div>
-        <div class="player-last" id="live-stay-tiles"><span class="placeholder">Poslední hra se ukáže tady.</span></div>
+        <div class="player-head"><span class="dot stay"></span><span data-i18n="sim.stayer">Zůstává</span> <span class="res" id="live-stay-res"></span></div>
+        <div class="player-last" id="live-stay-tiles"><span class="placeholder" data-i18n="sim.lastHere">Poslední hra se ukáže tady.</span></div>
         <div class="ticker" id="tick-stay" aria-hidden="true"></div>
       </div>
       <div class="player p-switch">
-        <div class="player-head"><span class="dot switch"></span>Mění <span class="res" id="live-switch-res"></span></div>
-        <div class="player-last" id="live-switch-tiles"><span class="placeholder">Poslední hra se ukáže tady.</span></div>
+        <div class="player-head"><span class="dot switch"></span><span data-i18n="sim.switcher">Mění</span> <span class="res" id="live-switch-res"></span></div>
+        <div class="player-last" id="live-switch-tiles"><span class="placeholder" data-i18n="sim.lastHere">Poslední hra se ukáže tady.</span></div>
         <div class="ticker" id="tick-switch" aria-hidden="true"></div>
       </div>
-      <p class="legend"><span class="t car"></span> auto <span class="t goat"></span> koza
-        <span class="t goat opened"></span> otevřel moderátor <span class="t goat pick"></span> první volba
-        <span class="t goat final"></span> konečná volba</p>
+      <p class="legend"><span class="t car"></span> <span data-i18n="w.car">auto</span>
+        <span class="t goat"></span> <span data-i18n="w.goat">koza</span>
+        <span class="t goat opened"></span> <span data-i18n="sim.lgOpened">otevřel moderátor</span>
+        <span class="t goat pick"></span> <span data-i18n="sim.lgPick">první volba</span>
+        <span class="t goat final"></span> <span data-i18n="sim.lgFinal">konečná volba</span></p>
     </div>
   </div>
 
   <div class="bars" id="bars">
     <div class="bar-row">
-      <span class="bar-label">Zůstat</span>
+      <span class="bar-label" data-i18n="w.stay">Zůstat</span>
       <div class="bar"><div class="fill stay" id="bar-stay"></div><div class="theory" id="th-stay"></div></div>
       <span class="bar-val" id="bar-stay-v">–</span>
     </div>
     <div class="bar-row">
-      <span class="bar-label">Změnit</span>
+      <span class="bar-label" data-i18n="w.switch">Změnit</span>
       <div class="bar"><div class="fill switch" id="bar-switch"></div><div class="theory" id="th-switch"></div></div>
       <span class="bar-val" id="bar-switch-v">–</span>
     </div>
-    <p class="hint">Svislá čárka je teoretická hodnota.</p>
+    <p class="hint" data-i18n="sim.barHint">Svislá čárka je teoretická hodnota.</p>
   </div>
 
   <figure class="chart">
-    <canvas id="chart" role="img" aria-label="Vývoj úspěšnosti během posledního běhu"></canvas>
-    <figcaption>Úspěšnost během posledního běhu. Čím víc her, tím blíž teorii (čárkovaně).</figcaption>
+    <canvas id="chart" role="img" data-i18n-aria="sim.chartAria" aria-label="Vývoj úspěšnosti během posledního běhu"></canvas>
+    <figcaption data-i18n="sim.chartCap">Úspěšnost během posledního běhu. Čím víc her, tím blíž teorii (čárkovaně).</figcaption>
   </figure>
 </section>
 
@@ -227,27 +233,27 @@
   <div class="sec-head">
     <span class="sec-num">4</span>
     <div>
-      <h2 id="hist-h">Historie běhů</h2>
-      <p class="sec-sub">Každé spuštění simulace přidá řádek. Kliknutím na řádek uvidíš všechny hry toho běhu.</p>
+      <h2 id="hist-h" data-i18n="hist.h">Historie běhů</h2>
+      <p class="sec-sub" data-i18n="hist.sub">Každé spuštění simulace přidá řádek. Kliknutím na řádek uvidíš všechny hry toho běhu.</p>
     </div>
   </div>
   <div class="table-wrap">
     <table class="runs">
       <thead>
-        <tr><th></th><th>#</th><th>Čas</th><th>Dveří</th><th>Her</th><th>Trvání</th><th>Výhry zůstat</th><th>%</th><th>Výhry změnit</th><th>%</th><th>Teorie změnit</th><th>Odchylka</th></tr>
+        <tr><th></th><th>#</th><th data-i18n="hist.time">Čas</th><th data-i18n="hist.doors">Dveří</th><th data-i18n="hist.games">Her</th><th data-i18n="hist.dur">Trvání</th><th data-i18n="hist.winsStay">Výhry zůstat</th><th>%</th><th data-i18n="hist.winsSwitch">Výhry změnit</th><th>%</th><th data-i18n="hist.theory">Teorie změnit</th><th data-i18n="hist.dev">Odchylka</th></tr>
       </thead>
       <tbody id="runs-body"></tbody>
       <tfoot id="runs-foot"></tfoot>
     </table>
   </div>
   <div class="actions">
-    <button id="btn-csv" class="btn">Export CSV</button>
-    <button id="btn-clear" class="link">Smazat historii</button>
+    <button id="btn-csv" class="btn" data-i18n="hist.csv">Export CSV</button>
+    <button id="btn-clear" class="link" data-i18n="hist.clear">Smazat historii</button>
   </div>
 </section>
 
 <footer>
-  <p>Víc na <a href="https://cs.wikipedia.org/wiki/Monty_Hall%C5%AFv_probl%C3%A9m" rel="noopener">Wikipedii</a>.
+  <p data-i18n-html="footer">Víc na <a href="https://cs.wikipedia.org/wiki/Monty_Hall%C5%AFv_probl%C3%A9m" rel="noopener">Wikipedii</a>.
   Všechno se počítá jen ve tvém prohlížeči, nic se nikam neposílá.</p>
 </footer>
 

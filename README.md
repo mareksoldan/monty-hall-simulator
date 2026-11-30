@@ -1,4 +1,6 @@
- # Monty Hall
+# Monty Hall
+
+**Česky** · [English](README.en.md)
 
 Interaktivní web o [Monty Hallově problému](https://cs.wikipedia.org/wiki/Monty_Hall%C5%AFv_probl%C3%A9m):
 máš troje dveře, za jedněmi auto, za dvěma koza. Vybereš si, moderátor otevře jiné dveře s kozou
@@ -15,6 +17,9 @@ Na stránce:
 - **Historie běhů**: tabulka všech běhů se souhrnem a exportem do CSV. Každý běh jde rozkliknout
   a projít všechny jeho hry, i u milionu her.
 
+Web je česky a anglicky (přepínač CS/EN nahoře). Výchozí jazyk se bere z prohlížeče, volba se
+zapamatuje a jde vynutit i odkazem `?lang=cs` nebo `?lang=en`.
+
 Všechno se počítá jen v prohlížeči. Žádný backend, žádné knihovny ani externí zdroje, žádné sledování.
 
 ## Technologie
@@ -25,7 +30,7 @@ Všechno se počítá jen v prohlížeči. Žádný backend, žádné knihovny a
 html/
   index.html   struktura stránky
   style.css    vzhled, světlý i tmavý režim
-  app.js       hra, simulace, graf (canvas), historie
+  app.js       hra, simulace, graf (canvas), historie, překlady
 nginx.conf          statický server s bezpečnostními hlavičkami (CSP default-src 'self')
 docker-compose.yml  nginx:alpine, jen pro čtení, bez zbytečných oprávnění
 ```
@@ -59,7 +64,7 @@ složky `html/`. Tento repozitář ho po každém pushi do `main` nasadí na Git
 - **Délka.** Při každém snímku obrazovky se dohraje tolik her, kolik odpovídá uplynulému času
   (počet her × uplynulý čas / nastavená délka). Volba „co nejrychleji“ hraje bez brzdy
   (zhruba milion her za půl sekundy) a po dávkách, aby stránka nezamrzla.
-- **Úložiště.** Historie běhů a počítadlo ruční hry se ukládají do `localStorage` daného prohlížeče.
+- **Úložiště.** Historie běhů, počítadlo ruční hry a volba jazyka se ukládají do `localStorage` daného prohlížeče.
 
 ## Ověření
 
